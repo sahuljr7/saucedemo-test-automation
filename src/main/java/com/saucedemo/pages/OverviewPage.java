@@ -30,7 +30,7 @@ public class OverviewPage {
     private WebElement completeHeader;
 
     public OverviewPage(WebDriver driver) {
-        this.driver = driver;
+        this.setDriver(driver);
         PageFactory.initElements(driver, this);
     }
 
@@ -65,4 +65,12 @@ public class OverviewPage {
     public boolean isCheckoutComplete() {
         return completeHeader.isDisplayed();
     }
+
+	public WebDriver getDriver() {
+		return driver;
+	}
+
+	public void setDriver(WebDriver driver) {
+		this.driver = driver;
+	}
 }

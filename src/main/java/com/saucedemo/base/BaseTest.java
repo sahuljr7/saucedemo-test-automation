@@ -1,7 +1,7 @@
 package com.saucedemo.base;
 
 import com.saucedemo.utils.ConfigReader;
-import com.saucedemo.utils.WebDriverManager;
+import com.saucedemo.utils.DriverManager;
 import com.saucedemo.listeners.TestListener;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
@@ -16,7 +16,7 @@ public class BaseTest {
     @BeforeMethod
     public void setUp() {
         config = new ConfigReader();
-        driver = WebDriverManager.getDriver();
+        driver = DriverManager.getDriver();
         driver.get(config.getProperty("base.url"));
         driver.manage().window().maximize();
     }

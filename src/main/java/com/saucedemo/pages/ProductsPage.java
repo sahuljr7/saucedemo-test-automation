@@ -1,5 +1,6 @@
 package com.saucedemo.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -44,10 +45,19 @@ public class ProductsPage {
 
     public void addProductToCart(String productName) {
         for (WebElement item : inventoryItems) {
-            if (item.findElement(By.className("inventory_item_name")).getText().equals(productName)) {
-                item.findElement(By.tagName("button")).click();
+            WebElement itemNameElement = item.findElement(By.className("inventory_item_name"));
+            if (itemNameElement.getText().equals(productName)) {
+                WebElement addButton = item.findElement(By.tagName("button"));
+                addButton.click();
                 break;
             }
+        }
+    }
+
+    public void addProductToCartByIndex(int index) {
+        if (index >= 0 && index < inventoryItems.size()) {
+            WebElement addButton = inventoryItems.get(index).findElement(By.tagName("button"));
+            addButton.click();
         }
     }
 
@@ -73,5 +83,21 @@ public class ProductsPage {
 
     public boolean isProductPageDisplayed() {
         return pageTitle.isDisplayed() && pageTitle.getText().equals("Products");
+    }
+
+    public String getProductName(int index) {
+        if (index >= 0 && index < inventoryItems.size()) {
+            return inventoryItems.get(index).findElement(By.className("inventory_item_name")).getText();
+        }
+        return null;
+    }
+
+    public double getProductPrice(int index) {
+        if (index >= 0 && index < inventoryItems.size()) {
+            String priceText = inventoryItems.get(index).findElement(By.className("inventory_item_price"))
+                    .getText().replace("$", "");
+            return Double.parseDouble(priceText);
+        }
+        return 0.0;
     }
 }
